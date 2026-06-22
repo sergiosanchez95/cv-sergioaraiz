@@ -26,7 +26,7 @@ export default function Home() {
         
         <div className="text-[11px] font-mono text-[var(--base-gray)] space-y-2 mt-10 lg:mt-0">
           <p>Morelia, Michoacán, Mexico</p>
-          <p>seerg@gmail.com</p>
+          <p>araizsanznunez@outlook.com</p>
           <p>+52 753 120 7945</p>
         </div>
       </aside>
