@@ -1,65 +1,45 @@
+import Hero from "./components/hero";
+import Experience from "./components/experience";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    // Quitamos h-screen y overflow-hidden del main
+    <main className="flex flex-col lg:flex-row min-h-screen bg-[var(--base-white)]">
+      
+      {/* Aside - Usamos 'sticky' y 'top-0' para que se quede fijo en escritorio */}
+      <aside className="w-full lg:w-1/3 lg:h-screen lg:sticky lg:top-0 p-10 lg:py-16 lg:px-12 bg-[var(--subtle-bg)] border-b lg:border-b-0 lg:border-r border-[var(--subtle-bg)] flex flex-col items-center lg:items-start text-center lg:text-left justify-between">
+        
+        <div className="w-full flex flex-col items-center lg:items-start">
+          <div className="w-32 h-32 bg-gray-200 rounded-2xl mb-8 shadow-sm overflow-hidden relative">
+            <Image 
+              src="/1657077361859.jpeg"
+              alt="Sergio Araiz" 
+              fill                   
+              className="object-cover" 
+              priority     
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <h2 className="text-2xl font-bold tracking-tight">Sergio Araiz Nuñez</h2>
+          <p className="text-sm text-[var(--base-gray)]">Computer Systems Engineer</p>
         </div>
-      </main>
-    </div>
+        
+        <div className="text-[11px] font-mono text-[var(--base-gray)] space-y-2 mt-10 lg:mt-0">
+          <p>Morelia, Michoacán, Mexico</p>
+          <p>seerg@gmail.com</p>
+          <p>+52 753 120 7945</p>
+        </div>
+      </aside>
+
+      {/* Sección de contenido - Ya no necesita overflow-y-auto */}
+      <section className="flex-1">
+        <Hero />
+        <Experience />
+        <footer className="px-10 lg:px-20 py-10 text-[10px] text-[var(--base-gray)] uppercase tracking-widest">
+          © 2026 Sergio Araiz
+        </footer>
+      </section>
+      
+    </main>
   );
 }
